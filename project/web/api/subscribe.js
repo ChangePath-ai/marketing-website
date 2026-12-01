@@ -18,7 +18,12 @@ export default handler(async (body, req) => {
   if (!firstName || !lastName) throw new HttpError(400, 'missing_name');
   if (body.consent !== true) throw new HttpError(400, 'missing_consent');
 
-  const attributes = { FIRSTNAME: firstName, LASTNAME: lastName, LANGUAGE: lang.toUpperCase(), AUDIENCE: audience };
+  // Brevo names its built-in name fields by account language (FIRSTNAME/LASTNAME or
+  // VORNAME/NACHNAME) and silently drops unknown ones, so send both spellings.
+  const attributes = {
+    FIRSTNAME: firstName, LASTNAME: lastName, VORNAME: firstName, NACHNAME: lastName,
+    LANGUAGE: lang.toUpperCase(), AUDIENCE: audience
+  };
 
   if (audience === 'talent') {
     const picked = (Array.isArray(body.functions) ? body.functions : []).filter(f => FUNCTIONS.includes(f));

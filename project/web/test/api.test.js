@@ -45,7 +45,7 @@ test('talent sign-up goes through Brevo double opt-in', async () => {
   assert.equal(c.headers['api-key'], 'test-key');
   assert.deepEqual(c.body, {
     email: 'lena@email.com',
-    attributes: { FIRSTNAME: 'Lena', LASTNAME: 'Weber', LANGUAGE: 'EN', AUDIENCE: 'talent', FUNCTIONS: 'Marketing, Other: HR' },
+    attributes: { FIRSTNAME: 'Lena', LASTNAME: 'Weber', VORNAME: 'Lena', NACHNAME: 'Weber', LANGUAGE: 'EN', AUDIENCE: 'talent', FUNCTIONS: 'Marketing, Other: HR' },
     includeListIds: [3], templateId: 7,
     redirectionUrl: 'https://changepath.vercel.app/email-confirmed?lang=en'
   });
