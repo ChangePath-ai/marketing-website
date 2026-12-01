@@ -129,3 +129,12 @@ test('if Brevo rejects SPRACHE, the sign-up is retried without it', async () => 
   assert.equal('SPRACHE' in calls[1].body.attributes, false);
   assert.equal(calls[1].body.attributes.VORNAME, 'Lena');
 });
+
+test('keeps falling back until Brevo accepts, ending with the minimal payload', async () => {
+  replies = [[400, { code: 'invalid_parameter', message: 'x' }], [400, { code: 'invalid_parameter', message: 'x' }], [400, { code: 'invalid_parameter', message: 'x' }]];
+  const r = await call(subscribe, { audience: 'employers', lang: 'de', firstName: 'Jonas', lastName: 'Becker', email: 'jonas@firma.de', company: 'Firma GmbH', role: 'Sales Ops', consent: true });
+  assert.equal(r.code, 200);
+  assert.equal(calls.length, 5); // 4 attempts + team notification
+  assert.deepEqual(Object.keys(calls[3].body.attributes).sort(), ['AUDIENCE', 'COMPANY', 'FIRSTNAME', 'LASTNAME']);
+  assert.match(JSON.stringify(calls[4].body), /Sales Ops/);
+});

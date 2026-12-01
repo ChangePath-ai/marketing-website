@@ -46,13 +46,17 @@ export default handler(async (body, req) => {
   const send = attrs => brevo('/contacts/doubleOptinConfirmation', {
     body: { email, attributes: attrs, includeListIds: [listId], templateId, redirectionUrl }
   });
-  let r = await send(attributes);
-  // SPRACHE is a pre-existing field in the Brevo account; if Brevo rejects its value
-  // (e.g. the field type changes), still save the sign-up without it.
-  if (!r.ok && r.status === 400 && /SPRACHE/i.test(JSON.stringify(r.data))) {
-    console.error('brevo rejected SPRACHE, retrying without it', r.data);
-    const { SPRACHE, ...rest } = attributes;
-    r = await send(rest);
+  // VORNAME/NACHNAME/SPRACHE depend on how the Brevo account is set up. If Brevo
+  // rejects a request, retry with fewer of them, ending with the payload that is
+  // known to work, so a field mismatch can never block a sign-up.
+  const { SPRACHE, VORNAME, NACHNAME, ...base } = attributes;
+  const { HIRING_ROLE, ...minimal } = base; // the role still reaches the team notification
+  const attempts = [attributes, { ...base, VORNAME, NACHNAME }, base, minimal];
+  let r;
+  for (const attrs of attempts) {
+    r = await send(attrs);
+    if (r.ok || r.status !== 400) break;
+    console.error('brevo doi rejected, retrying with fewer attributes', Object.keys(attrs), r.data);
   }
   if (!r.ok) {
     if (r.status === 400 && /email/i.test(JSON.stringify(r.data))) throw new HttpError(400, 'invalid_email');
