@@ -33,6 +33,14 @@
     return /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
   };
 
+  // The employer page lives at /employers; old ?for=employers links land there.
+  // (vercel.json redirects these server-side; this covers local previews.)
+  if (/^employ/i.test(params.get('for') || '')) {
+    const q = params.get('lang');
+    location.replace('/employers' + (q === 'en' || q === 'de' ? '?lang=' + q : ''));
+    return;
+  }
+
   const state = {
     lang: pickLang(),
     audience: /^employ/i.test(params.get('for') || '') ? 'employers' : 'talent',
@@ -354,8 +362,7 @@
 
   $('#switch-audience').addEventListener('click', e => {
     e.preventDefault();
-    setAudience(state.audience === 'employers' ? 'talent' : 'employers');
-    window.scrollTo({ top: 0 });
+    location.href = '/employers?lang=' + state.lang;
   });
 
   render();

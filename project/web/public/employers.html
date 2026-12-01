@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChangePath – Evidence-based hiring for roles that need AI skills</title>
+<meta name="description" content="ChangePath turns your job post into a case. Candidates solve it with an AI companion. You see their AI fluency ratings and thinking score.">
+<meta property="og:title" content="ChangePath – Understand how candidates think">
+<meta property="og:description" content="Evidence-based hiring for roles that need AI skills. Founding member price until 31 Dec 2026.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F0F4C">
+<link rel="icon" href="assets/shapes.png">
+<link rel="preload" href="fonts/GalanoClassic-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SplineSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="employers.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="nav-logo"><img src="assets/logo.png" alt="ChangePath" width="102" height="36"></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#how" data-t="navHow"></a>
+      <a href="#roles" data-t="navRoles"></a>
+      <a href="#pricing" data-t="navPricing"></a>
+      <a href="#trust" data-t="navTrust"></a>
+      <a href="#faq" data-t="navFaq"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang">
+        <button type="button" data-lang="de" aria-label="Deutsch">DE</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <a href="#start" class="btn btn-primary btn-sm" data-t="navCta"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+  <div class="hero-copy">
+    <p class="label" data-t="heroLabel"></p>
+    <h1 class="hero-h1"><span data-t="heroA"></span><span class="grad-text" data-t="heroB"></span><span data-t="heroC"></span></h1>
+    <p class="hero-sub pre" data-t="heroSub"></p>
+    <div class="btn-row">
+      <a href="#start" class="btn btn-primary btn-lg" data-t="heroCta"></a>
+      <a href="#roles" class="btn btn-outline btn-lg" data-t="heroCta2"></a>
+    </div>
+    <p class="hero-offer"><strong data-t="heroOffer"></strong></p>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="cv">
+      <span class="cv-label" data-t="cvLabel"></span>
+      <div style="width:80%"></div><div style="width:65%"></div><div style="width:72%"></div><div style="width:55%"></div>
+    </div>
+    <div class="card report">
+      <div class="rp-head">
+        <div class="rp-person">
+          <div class="avatar">LW</div>
+          <div>
+            <span class="pill pill-grad" data-t="rpBadge"></span>
+            <p class="rp-who" data-t="rpWho"></p>
+            <p class="rp-where" data-t="rpWhere"></p>
+          </div>
+        </div>
+        <div class="rp-score"><div class="rp-score-n" data-t="rpScore"></div><div class="rp-score-l" data-t="rpLevel"></div></div>
+      </div>
+      <div class="rp-chat">
+        <div class="msg"><b data-t="rpCand"></b> <span data-t="rpMsg1"></span><div><span class="tag" data-t="rpTag1"></span></div></div>
+        <div class="msg msg-ai"><b data-t="rpAI"></b> <span data-t="rpMsg2"></span></div>
+        <div class="msg"><b data-t="rpCand"></b> <span data-t="rpMsg3"></span><div><span class="tag" data-t="rpTag3"></span></div></div>
+      </div>
+      <p class="rp-label" data-t="rpScoreLabel"></p>
+      <div class="rp-scores" data-list="rpScores"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-dark">
+  <div class="wrap pad-80 stack-40">
+    <div class="band-head">
+      <h2 class="h2 h2-band"><span data-t="bandA"></span><br><span class="grad-text grad-warm" data-t="bandB"></span></h2>
+      <p class="band-sub pre" data-t="bandSub"></p>
+    </div>
+    <div class="stats" data-list="stats"></div>
+  </div>
+</section>
+
+<section id="how" class="wrap pad stack-40">
+  <div class="stack-12"><p class="label" data-t="howLabel"></p><h2 class="h2" data-t="howTitle"></h2></div>
+  <div class="grid-3" data-list="steps"></div>
+</section>
+
+<section id="roles" class="sec-lav">
+  <div class="wrap pad-88 split">
+    <div class="split-main stack-20">
+      <p class="label" data-t="rolesLabel"></p>
+      <h2 class="h2" data-t="rolesTitle"></h2>
+      <div class="chips" data-list="roles"></div>
+    </div>
+    <div class="card scope">
+      <h3 class="h3" data-t="scopeTitle"></h3>
+      <p class="muted" data-t="scopeBody"></p>
+      <a href="#start" class="btn btn-outline" data-scope data-t="scopeCta"></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap pad stack-32">
+  <div class="stack-12"><p class="label" data-t="cmpLabel"></p><h2 class="h2 pre" data-t="cmpTitle"></h2></div>
+  <div class="card cmp-wrap">
+    <table class="cmp">
+      <thead><tr data-list="cmpHead"></tr></thead>
+      <tbody data-list="cmpRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pricing" class="sec-lav">
+  <div class="wrap pad-88 split split-center">
+    <div class="split-main stack-20">
+      <p class="label" data-t="priceLabel"></p>
+      <h2 class="h2" data-t="priceTitle"></h2>
+      <p class="lead pre" data-t="priceSub"></p>
+      <ul class="ticks" data-list="priceList"></ul>
+    </div>
+    <div class="price-col">
+      <div class="card price">
+        <span class="pill pill-grad pill-lg" data-t="priceBadge"></span>
+        <div class="price-row"><span class="price-now" data-t="priceNow"></span><span class="muted" data-t="priceUnit"></span><s class="muted" data-t="priceWas"></s></div>
+        <p class="muted" data-t="priceBody"></p>
+        <a href="#start" class="btn btn-primary" data-t="priceCta"></a>
+      </div>
+      <p class="price-after pre" data-t="priceAfter"></p>
+    </div>
+  </div>
+</section>
+
+<section id="trust" class="wrap pad split">
+  <div class="split-side stack-16">
+    <p class="label" data-t="trustLabel"></p>
+    <h2 class="h2" data-t="trustTitle"></h2>
+    <p class="muted" data-t="trustSub"></p>
+  </div>
+  <ul class="trust" data-list="trust"></ul>
+</section>
+
+<section class="sec-dark">
+  <div class="wrap pad-88 split">
+    <div class="split-main stack-18">
+      <p class="label label-peach" data-t="dpLabel"></p>
+      <h2 class="h2 h2-white" data-t="dpTitle"></h2>
+      <p class="on-dark" data-t="dpSub"></p>
+      <div class="dp-grid">
+        <div><strong data-t="dpGetT"></strong><p class="on-dark" data-t="dpGet"></p></div>
+        <div><strong data-t="dpAskT"></strong><p class="on-dark" data-t="dpAsk"></p></div>
+      </div>
+    </div>
+    <div class="quote-frame">
+      <figure class="quote">
+        <span class="quote-mark grad-text" aria-hidden="true">“</span>
+        <blockquote class="pre" data-t="quote"></blockquote>
+        <figcaption>
+          <img src="assets/maritza.jpg" alt="Maritza Bonano" width="48" height="48">
+          <div><strong class="display">Maritza Bonano</strong><div class="muted small" data-t="quoteRole"></div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap pad faq">
+  <h2 class="h2" data-t="faqTitle"></h2>
+  <div data-list="faq"></div>
+</section>
+
+<section id="start" class="sec-lav">
+  <div class="wrap pad-88 split split-center">
+    <div class="split-main stack-20">
+      <h2 class="h2 h2-lg"><span data-t="startA"></span><span class="blue" data-t="startB"></span></h2>
+      <p class="lead" data-t="startSub"></p>
+      <div><a href="https://calendar.app.google/neaAVKg3YcJDFA3i9" target="_blank" rel="noopener" class="btn btn-outline btn-lg" data-t="callCta"></a></div>
+    </div>
+    <div class="card form-card">
+      <form class="form" novalidate>
+        <div class="fields" data-fields></div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span><span data-t="consentPre"></span><a href="https://www.changepath.ai/datenschutz" target="_blank" rel="noopener" data-t="consentLink"></a><span data-t="consentPost"></span></span>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-t="formCta"></button>
+        <p class="small muted center" data-t="formFine"></p>
+      </form>
+      <div class="done" hidden>
+        <div class="done-check" aria-hidden="true">✓</div>
+        <h3 class="h3" data-t="doneTitle"></h3>
+        <p class="muted" data-t="doneBody"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap footer">
+  <span>ChangePath ©2026</span>
+  <span class="footer-links">
+    <a href="/" data-talent data-t="forTalent"></a>
+    <a href="https://www.linkedin.com/in/maritzabonano/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.changepath.ai/impressum" target="_blank" rel="noopener" data-t="imprint"></a>
+    <a href="https://www.changepath.ai/datenschutz" target="_blank" rel="noopener" data-t="privacy"></a>
+  </span>
+</footer>
+
+<script src="employers-copy.js"></script>
+<script src="employers.js"></script>
+</body>
+</html>

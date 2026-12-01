@@ -85,6 +85,7 @@ Every change that lands on `main` in `ChangePath-ai/marketing-website` goes live
 | Colours, fonts, spacing | `public/styles.css` |
 | Form behaviour and language switching | `public/app.js` |
 | Brevo integration | `api/`, `lib/brevo.js` |
+| Employer page (`/employers`): layout / copy (EN+DE, always "du") / styles / behaviour | `public/employers.html`, `public/employers-copy.js`, `public/employers.css`, `public/employers.js` |
 
 **Good to know**
 
@@ -95,7 +96,7 @@ Every change that lands on `main` in `ChangePath-ai/marketing-website` goes live
 ## Links people can share
 
 - `/?lang=de`: German version
-- `/?for=employers`: employer version (works with `&lang=de`)
+- `/employers`: employer page (works with `?lang=de`). Old `/?for=employers` links redirect there.
 
 The language choice is remembered in the visitor's browser.
 
