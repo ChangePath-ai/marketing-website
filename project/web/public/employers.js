@@ -70,6 +70,25 @@
 
   const form = $('.form');
 
+  // Free / personal mailbox providers. Keep in sync with lib/work-email.js (a test checks this).
+  const FREE_EMAIL_DOMAINS = [
+    'gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.de', 'ymail.com', 'rocketmail.com',
+    'hotmail.com', 'hotmail.de', 'outlook.com', 'outlook.de', 'live.com', 'live.de', 'msn.com',
+    'icloud.com', 'me.com', 'mac.com', 'aol.com', 'aol.de', 'aim.com', 'mail.com',
+    'gmx.de', 'gmx.net', 'gmx.at', 'gmx.ch', 'gmx.com', 'gmx.eu', 'web.de', 't-online.de',
+    'freenet.de', 'arcor.de', 'online.de', 'mail.de', 'email.de', '1und1.de', 'vodafone.de', 'kabelmail.de',
+    'posteo.de', 'posteo.net', 'mailbox.org', 'proton.me', 'protonmail.com', 'protonmail.ch', 'pm.me',
+    'tutanota.com', 'tutanota.de', 'tuta.io', 'tuta.com', 'bluewin.ch', 'yandex.com', 'mail.ru',
+    'zoho.com', 'fastmail.com', 'hey.com'
+  ];
+  const isFreeEmail = v => FREE_EMAIL_DOMAINS.includes(String(v).trim().split('@').pop().toLowerCase());
+
+  // Shows the browser's own validation bubble with our message for personal addresses.
+  function checkWorkEmail(input) {
+    const c = t();
+    input.setCustomValidity(input.value.includes('@') && isFreeEmail(input.value) ? c.errWorkEmail : '');
+  }
+
   function renderFields(c) {
     const box = $('[data-fields]', form);
     const prev = Object.fromEntries($$('input', box).map(i => [i.name, i.value]));
@@ -80,6 +99,10 @@
       input.required = !!f.req; input.maxLength = f.type === 'email' ? 254 : 120;
       input.autocomplete = { firstName: 'given-name', lastName: 'family-name', email: 'email', company: 'organization' }[f.name] || 'off';
       if (prev[f.name]) input.value = prev[f.name];
+      if (f.name === 'email') {
+        input.addEventListener('input', () => checkWorkEmail(input));
+        checkWorkEmail(input);
+      }
       label.append(el('span', 'field-label', f.label), input);
       return label;
     }));
@@ -106,6 +129,7 @@
 
   async function submit() {
     setError('');
+    if (form.elements.email) checkWorkEmail(form.elements.email);
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
     const c = t();
@@ -130,7 +154,11 @@
     btn.disabled = false;
     if (!res.ok) {
       let msg = c.errGeneric;
-      try { if ((await res.json()).error === 'invalid_email') msg = c.errEmail; } catch { /* non-JSON */ }
+      try {
+        const err = (await res.json()).error;
+        if (err === 'invalid_email') msg = c.errEmail;
+        if (err === 'personal_email') msg = c.errWorkEmail;
+      } catch { /* non-JSON */ }
       return setError(msg);
     }
     form.hidden = true;

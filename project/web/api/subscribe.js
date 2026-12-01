@@ -1,3 +1,4 @@
+import { isWorkEmail } from '../lib/work-email.js';
 import { brevo, clean, cleanEmail, env, handler, HttpError, notifyTeam, siteOrigin } from '../lib/brevo.js';
 
 const FUNCTIONS = ['Product', 'Design', 'Marketing', 'Sales', 'Legal', 'Finance', 'Other'];
@@ -25,6 +26,7 @@ export default handler(async (body, req) => {
     const fns = [...new Set(picked)].map(f => (f === 'Other' && other ? `Other: ${other}` : f));
     if (fns.length) attributes.FUNCTIONS = fns.join(', ');
   } else {
+    if (!isWorkEmail(email)) throw new HttpError(400, 'personal_email');
     const company = clean(body.company);
     if (!company) throw new HttpError(400, 'missing_company');
     attributes.COMPANY = company;

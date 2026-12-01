@@ -105,7 +105,8 @@ const EMP_COPY = {
     forTalent: 'For talent', imprint: 'Imprint', privacy: 'Privacy',
     errGeneric: 'Something went wrong. Please try again, or email support@changepath.ai.',
     errNetwork: 'We couldn’t reach the server. Check your connection and try again.',
-    errEmail: 'Please enter a valid email address.'
+    errEmail: 'Please enter a valid email address.',
+    errWorkEmail: 'Please use your work email address (no Gmail, GMX, web.de etc.).'
   },
 
   de: {
@@ -211,7 +212,8 @@ const EMP_COPY = {
     forTalent: 'Für Talente', imprint: 'Impressum', privacy: 'Datenschutz',
     errGeneric: 'Da ist etwas schiefgelaufen. Bitte versuch es noch einmal oder schreib an support@changepath.ai.',
     errNetwork: 'Keine Verbindung zum Server. Bitte prüf deine Verbindung und versuch es erneut.',
-    errEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.'
+    errEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    errWorkEmail: 'Bitte nutze deine geschäftliche E-Mail-Adresse (kein Gmail, GMX, web.de usw.).'
   }
 };
 

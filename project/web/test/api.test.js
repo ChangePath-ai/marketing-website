@@ -94,3 +94,20 @@ test('missing config is a 500 that does not name the setting', async () => {
   assert.equal(r.code, 500);
   assert.equal(r.data.error, 'server_error');
 });
+
+test('employer sign-ups need a work email; talent sign-ups do not', async () => {
+  const emp = { audience: 'employers', lang: 'en', firstName: 'Jonas', lastName: 'Becker', company: 'Firma GmbH', consent: true };
+  for (const email of ['jonas@gmail.com', 'Jonas@GMX.de', 'jonas@web.de', 'jonas@t-online.de', 'jonas@outlook.com']) {
+    assert.equal((await call(subscribe, { ...emp, email })).data.error, 'personal_email', email);
+  }
+  assert.equal(calls.length, 0);
+  assert.equal((await call(subscribe, { ...talent, email: 'lena@gmail.com' })).code, 200);
+});
+
+test('free-mail list on the page matches the server list', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { FREE_EMAIL_DOMAINS } = await import('../lib/work-email.js');
+  const src = await readFile(new URL('../public/employers.js', import.meta.url), 'utf8');
+  const list = src.match(/FREE_EMAIL_DOMAINS = \[([\s\S]*?)\]/)[1].match(/'[^']+'/g).map(s => s.slice(1, -1));
+  assert.deepEqual(list, FREE_EMAIL_DOMAINS);
+});

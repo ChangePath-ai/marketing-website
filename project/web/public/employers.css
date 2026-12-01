@@ -198,3 +198,5 @@ p{margin:0}
   .rp-scores{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plus{transition:none}}
+.quote-li{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--brand);font-weight:600;text-decoration:none}
+.quote-li:hover{text-decoration:underline}
