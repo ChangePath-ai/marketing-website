@@ -45,7 +45,7 @@ test('talent sign-up goes through Brevo double opt-in', async () => {
   assert.equal(c.headers['api-key'], 'test-key');
   assert.deepEqual(c.body, {
     email: 'lena@email.com',
-    attributes: { FIRSTNAME: 'Lena', LASTNAME: 'Weber', VORNAME: 'Lena', NACHNAME: 'Weber', LANGUAGE: 'EN', AUDIENCE: 'talent', FUNCTIONS: 'Marketing, Other: HR' },
+    attributes: { FIRSTNAME: 'Lena', LASTNAME: 'Weber', VORNAME: 'Lena', NACHNAME: 'Weber', SPRACHE: 'EN', AUDIENCE: 'talent', FUNCTIONS: 'Marketing, Other: HR' },
     includeListIds: [3], templateId: 7,
     redirectionUrl: 'https://changepath.vercel.app/email-confirmed?lang=en'
   });
@@ -110,4 +110,22 @@ test('free-mail list on the page matches the server list', async () => {
   const src = await readFile(new URL('../public/employers.js', import.meta.url), 'utf8');
   const list = src.match(/FREE_EMAIL_DOMAINS = \[([\s\S]*?)\]/)[1].match(/'[^']+'/g).map(s => s.slice(1, -1));
   assert.deepEqual(list, FREE_EMAIL_DOMAINS);
+});
+
+test('if Brevo rejects SPRACHE, the sign-up is retried without it', async () => {
+  const ok = globalThis.fetch;
+  let n = 0;
+  globalThis.fetch = async (url, init) => {
+    if (n++ === 0) {
+      calls.push({ url, body: JSON.parse(init.body) });
+      return new Response(JSON.stringify({ code: 'invalid_parameter', message: 'Invalid value for attribute SPRACHE' }), { status: 400 });
+    }
+    return ok(url, init);
+  };
+  const r = await call(subscribe, talent);
+  assert.equal(r.code, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].body.attributes.SPRACHE, 'EN');
+  assert.equal('SPRACHE' in calls[1].body.attributes, false);
+  assert.equal(calls[1].body.attributes.VORNAME, 'Lena');
 });

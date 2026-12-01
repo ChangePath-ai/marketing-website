@@ -22,7 +22,7 @@ export default handler(async (body, req) => {
   // VORNAME/NACHNAME) and silently drops unknown ones, so send both spellings.
   const attributes = {
     FIRSTNAME: firstName, LASTNAME: lastName, VORNAME: firstName, NACHNAME: lastName,
-    LANGUAGE: lang.toUpperCase(), AUDIENCE: audience
+    SPRACHE: lang.toUpperCase(), AUDIENCE: audience
   };
 
   if (audience === 'talent') {
@@ -43,9 +43,17 @@ export default handler(async (body, req) => {
   const templateId = Number(env(lang === 'de' ? 'BREVO_DOI_TEMPLATE_ID_DE' : 'BREVO_DOI_TEMPLATE_ID_EN', { required: false }) || env('BREVO_DOI_TEMPLATE_ID'));
   const redirectionUrl = env('BREVO_DOI_REDIRECT_URL', { required: false }) || `${siteOrigin(req)}/email-confirmed?lang=${lang}`;
 
-  const r = await brevo('/contacts/doubleOptinConfirmation', {
-    body: { email, attributes, includeListIds: [listId], templateId, redirectionUrl }
+  const send = attrs => brevo('/contacts/doubleOptinConfirmation', {
+    body: { email, attributes: attrs, includeListIds: [listId], templateId, redirectionUrl }
   });
+  let r = await send(attributes);
+  // SPRACHE is a pre-existing field in the Brevo account; if Brevo rejects its value
+  // (e.g. the field type changes), still save the sign-up without it.
+  if (!r.ok && r.status === 400 && /SPRACHE/i.test(JSON.stringify(r.data))) {
+    console.error('brevo rejected SPRACHE, retrying without it', r.data);
+    const { SPRACHE, ...rest } = attributes;
+    r = await send(rest);
+  }
   if (!r.ok) {
     if (r.status === 400 && /email/i.test(JSON.stringify(r.data))) throw new HttpError(400, 'invalid_email');
     console.error('brevo doi failed', r.status, r.data);
@@ -58,7 +66,7 @@ export default handler(async (body, req) => {
       ['Email', email],
       ['Company', attributes.COMPANY],
       ['Hiring for', attributes.HIRING_ROLE],
-      ['Language', attributes.LANGUAGE],
+      ['Language', attributes.SPRACHE],
       ['Note', 'Double opt-in pending until they click the confirmation email.']
     ]);
   }

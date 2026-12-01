@@ -19,7 +19,7 @@ test/              API tests with Brevo mocked: `npm test`
 
 After clicking the confirmation link, people land on `/email-confirmed` (EN or DE), which offers a 15-minute call via the Google Calendar booking link. The old `/confirmed` address redirects there.
 
-Contact attributes written: `FIRSTNAME`/`LASTNAME` and `VORNAME`/`NACHNAME` (Brevo uses one pair depending on the account language), `LANGUAGE` (EN/DE), `AUDIENCE` (talent/employers), `FUNCTIONS` (talent, e.g. `Marketing, Other: HR`), `COMPANY` and `HIRING_ROLE` (employers).
+Contact attributes written: `FIRSTNAME`/`LASTNAME` and `VORNAME`/`NACHNAME` (Brevo uses one pair depending on the account language), `SPRACHE` (EN/DE; existing field in our Brevo account), `AUDIENCE` (talent/employers), `FUNCTIONS` (talent, e.g. `Marketing, Other: HR`), `COMPANY` and `HIRING_ROLE` (employers).
 
 Repository: https://github.com/ChangePath-ai/marketing-website
 
@@ -28,7 +28,7 @@ Repository: https://github.com/ChangePath-ai/marketing-website
 Log in at https://app.brevo.com. Menu names below are as of Oct 2026; Brevo occasionally moves them.
 
 1. **Lists:** Contacts → Lists → create two lists, e.g. "Waitlist – Talent" and "Pilot – Employers". Note each list's ID.
-2. **Attributes:** Contacts → Settings → Contact attributes. `FIRSTNAME`/`LASTNAME` (or `VORNAME`/`NACHNAME` in German accounts) exist already. Add these as **Text** attributes: `LANGUAGE`, `AUDIENCE`, `FUNCTIONS`, `COMPANY`, `HIRING_ROLE`.
+2. **Attributes:** Contacts → Settings → Contact attributes. `FIRSTNAME`/`LASTNAME` (or `VORNAME`/`NACHNAME` in German accounts) exist already. Add these as **Text** attributes (`SPRACHE` already exists): `AUDIENCE`, `FUNCTIONS`, `COMPANY`, `HIRING_ROLE`.
 3. **Double opt-in templates:** Campaigns → Templates → create a template for the confirmation email, one in English and one in German. Its tag must be `optin` and its button link must be `{{ doubleoptin }}`. Note the template IDs.
 4. **Sender:** Senders, domains & IPs → add and verify a sender such as `hello@changepath.ai` (also authenticate the changepath.ai domain, so mail doesn't land in spam).
 5. **API key:** https://app.brevo.com/settings/keys/api → **Generate a new API key**. Copy it straight into Vercel (step 2.3); Brevo shows it only once.
