@@ -112,10 +112,13 @@
     const c = t();
     document.documentElement.lang = state.lang;
     document.title = c.title;
+    // One canonical URL per language, so Google indexes the EN and DE versions separately.
+    const canonical = document.querySelector('link[rel=canonical]');
+    if (canonical) canonical.href = 'https://www.changepath.ai/' + (state.lang === 'de' ? '?lang=de' : '');
     $$('[data-t]').forEach(n => { n.textContent = c[n.dataset.t] ?? ''; });
     $$('[data-list]').forEach(n => n.replaceChildren(...lists[n.dataset.list](c)));
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
-    $('[data-talent]').href = '/?lang=' + state.lang;
+    $('[data-talent]').href = '/talent?lang=' + state.lang;
     renderFields(c);
   }
 

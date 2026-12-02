@@ -3,7 +3,7 @@
 Production build of `ChangePath Landing.dc.html` from the Claude Design handoff. It is a static page (`public/`) plus a Vercel serverless function (`api/subscribe.js`) that sends sign-ups to Brevo. The Brevo API key only lives on the server.
 
 ```
-public/            the site (index.html, email-confirmed.html, styles.css, app.js, copy.js, fonts, assets)
+public/            the site (index.html = employer homepage, talent.html, impressum.html, datenschutz.html, email-confirmed.html, styles.css, app.js, copy.js, fonts, assets)
   copy.js          all EN/DE copy for talent + employers, taken verbatim from the design
 api/subscribe.js   both sign-up forms     → Brevo double opt-in
 lib/brevo.js       shared helpers (validation, Brevo calls, origin check, team notification)
@@ -96,7 +96,10 @@ Every change that lands on `main` in `ChangePath-ai/marketing-website` goes live
 ## Links people can share
 
 - `/?lang=de`: German version
-- `/employers`: employer page (works with `?lang=de`). Old `/?for=employers` links redirect there.
+- `/`: employer page, the homepage (works with `?lang=de`). Old `/employers` links redirect here.
+- `/talent`: talent waitlist page.
+- `/impressum`, `/datenschutz`: legal pages (DE, EN with `?lang=en`).
+- Server functions run in Frankfurt (`regions: ["fra1"]` in `vercel.json`).
 
 The language choice is remembered in the visitor's browser.
 

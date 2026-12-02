@@ -4,22 +4,23 @@
   "buildCommand": null,
   "outputDirectory": "public",
   "cleanUrls": true,
+  "regions": [
+    "fra1"
+  ],
   "redirects": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "for",
-          "value": "(?<aud>employ.*)"
-        }
-      ],
-      "destination": "/employers",
-      "permanent": false
-    },
     {
       "source": "/confirmed",
       "destination": "/email-confirmed",
+      "permanent": true
+    },
+    {
+      "source": "/employers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/employers.html",
+      "destination": "/",
       "permanent": true
     }
   ],

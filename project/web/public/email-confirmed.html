@@ -93,8 +93,8 @@ body{background:var(--ink)}
     <div class="wrap footer-in">
       <div class="footer-brand"><span>ChangePath</span><span>©2026</span></div>
       <div class="footer-links">
-        <a href="https://www.changepath.ai/impressum" target="_blank" rel="noopener" data-t="imprint">Imprint</a>
-        <a href="https://www.changepath.ai/datenschutz" target="_blank" rel="noopener" data-t="privacy">Privacy</a>
+        <a href="/impressum" target="_blank" rel="noopener" data-t="imprint">Imprint</a>
+        <a href="/datenschutz" target="_blank" rel="noopener" data-t="privacy">Privacy</a>
       </div>
     </div>
   </footer>
@@ -173,7 +173,7 @@ body{background:var(--ink)}
   };
   const params = new URLSearchParams(location.search);
   const audience = params.get('for') === 'talent' ? 'talent' : 'employers';
-  const home = audience === 'talent' ? '/' : '/employers';
+  const home = audience === 'talent' ? '/talent' : '/';
   document.querySelectorAll('[data-talent-only]').forEach(n => { n.hidden = audience !== 'talent'; });
 
   const q = new URLSearchParams(location.search).get('lang');

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /email-confirmed
+Disallow: /api/
+
+Sitemap: https://www.changepath.ai/sitemap.xml
