@@ -41,7 +41,11 @@ export default handler(async (body, req) => {
 
   const listId = Number(env(audience === 'employers' ? 'BREVO_LIST_ID_EMPLOYERS' : 'BREVO_LIST_ID_TALENT'));
   const templateId = Number(env(lang === 'de' ? 'BREVO_DOI_TEMPLATE_ID_DE' : 'BREVO_DOI_TEMPLATE_ID_EN', { required: false }) || env('BREVO_DOI_TEMPLATE_ID'));
-  const redirectionUrl = env('BREVO_DOI_REDIRECT_URL', { required: false }) || `${siteOrigin(req)}/email-confirmed?lang=${lang}`;
+  // The confirmation page shows the B2B copy by default; talent gets ?for=talent.
+  const redirect = new URL(env('BREVO_DOI_REDIRECT_URL', { required: false }) || `${siteOrigin(req)}/email-confirmed`);
+  redirect.searchParams.set('lang', lang);
+  if (audience === 'talent') redirect.searchParams.set('for', 'talent');
+  const redirectionUrl = redirect.toString();
 
   const send = attrs => brevo('/contacts/doubleOptinConfirmation', {
     body: { email, attributes: attrs, includeListIds: [listId], templateId, redirectionUrl }

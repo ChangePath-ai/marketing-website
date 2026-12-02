@@ -47,7 +47,7 @@ test('talent sign-up goes through Brevo double opt-in', async () => {
     email: 'lena@email.com',
     attributes: { FIRSTNAME: 'Lena', LASTNAME: 'Weber', VORNAME: 'Lena', NACHNAME: 'Weber', SPRACHE: 'EN', AUDIENCE: 'talent', FUNCTIONS: 'Marketing, Other: HR' },
     includeListIds: [3], templateId: 7,
-    redirectionUrl: 'https://changepath.vercel.app/email-confirmed?lang=en'
+    redirectionUrl: 'https://changepath.vercel.app/email-confirmed?lang=en&for=talent'
   });
 });
 
@@ -59,6 +59,7 @@ test('employer sign-up uses employer list, DE template and notifies the team', a
   assert.equal(calls[0].body.templateId, 8);
   assert.equal(calls[0].body.attributes.COMPANY, 'Firma GmbH');
   assert.equal(calls[0].body.attributes.HIRING_ROLE, 'Sales Ops');
+  assert.match(calls[0].body.redirectionUrl, /\/email-confirmed\?lang=\w\w$/);
   assert.equal(calls[1].url, 'https://api.brevo.com/v3/smtp/email');
   assert.deepEqual(calls[1].body.to, [{ email: 'support@changepath.ai' }]);
 });

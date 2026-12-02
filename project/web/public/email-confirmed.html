@@ -44,8 +44,8 @@ body{background:var(--ink)}
 </head>
 <body>
 <div class="ec">
-  <img src="assets/shapes.png" alt="" class="ec-shape ec-shape-1">
-  <img src="assets/shapes.png" alt="" class="ec-shape ec-shape-2">
+  <img src="assets/shapes.png" alt="" class="ec-shape ec-shape-1" data-talent-only hidden>
+  <img src="assets/shapes.png" alt="" class="ec-shape ec-shape-2" data-talent-only hidden>
 
   <header class="nav">
     <div class="nav-in">
@@ -62,10 +62,10 @@ body{background:var(--ink)}
     <div class="wrap ec-in">
       <div class="ec-copy">
         <span class="done-check"><i class="ph-bold ph-check"></i></span>
-        <div class="label label-peach" data-t="label">Email confirmed</div>
+        <div class="label label-peach" data-t="label"></div>
         <h1 class="ec-h1">
-          <span data-t="title1">You’re officially on the list.</span>
-          <span class="grad-text hero-grad" data-t="title2">Welcome to ChangePath.</span>
+          <span data-t="title1"></span>
+          <span class="grad-text hero-grad" data-t="title2"></span>
         </h1>
         <p class="ec-body" data-t="body"></p>
         <div class="ec-next">
@@ -79,7 +79,7 @@ body{background:var(--ink)}
           <span class="pill pill-grad beta-pill"><i class="ph-bold ph-lightning"></i><span data-t="upBadge"></span></span>
           <div class="ec-title" data-t="upTitle"></div>
           <p class="ec-text" data-t="upBody"></p>
-          <a href="https://calendar.app.google/neaAVKg3YcJDFA3i9" target="_blank" rel="noopener" class="ec-cta"><span data-t="upCta"></span> <i class="ph-bold ph-arrow-right"></i></a>
+          <a data-cal href="https://calendar.app.google/neaAVKg3YcJDFA3i9" target="_blank" rel="noopener" class="ec-cta"><span data-t="upCta"></span> <i class="ph-bold ph-arrow-right"></i></a>
         </div>
         <div class="ec-foot-links">
           <a href="/" data-home><i class="ph-bold ph-arrow-left"></i><span data-t="back"></span></a>
@@ -103,45 +103,84 @@ body{background:var(--ink)}
 <script>
 (() => {
   'use strict';
-  // Copy from the Claude Design handoff (Email Confirmed.dc.html).
+  // Employers (B2B pilot) is the default; talent sign-ups land here with ?for=talent.
   const COPY = {
-    en: {
-      label: 'Email confirmed',
-      title1: 'You’re officially on the list.',
-      title2: 'Welcome to ChangePath.',
-      body: 'Thanks for confirming your email. Your spot on the waitlist is secured, and you’ll be among the first to test ChangePath for free.',
-      nextLabel: 'What happens next',
-      steps: ['We’ll email you as soon as your early-access spot opens.', 'You’ll get your first real job posting and a matching work-sample brief.', 'Build your proof with AI and apply with something employers can actually evaluate.'],
-      upBadge: 'SKIP THE LINE',
-      upTitle: 'Want in before everyone else?',
-      upBody: 'Book a 15-Minute call and we\'ll give you a walk through the product. If you like it, we\'ll add you to the founding members group - for free! ',
-      upCta: 'Book a 15-minute call and get access',
-      back: 'Back to the homepage', follow: 'Follow us',
-      imprint: 'Imprint', privacy: 'Privacy',
-      title: 'ChangePath · Email confirmed'
+    employers: {
+      en: {
+        label: 'Email confirmed',
+        title1: 'Your request is in.',
+        title2: 'Let’s see how your candidates think.',
+        body: 'Thanks for confirming your email. We’ve got your request for a free consult. Our founder will reach out within 24 hours to set it up.',
+        nextLabel: 'What happens next',
+        steps: ['We get in touch to set up your free 20-minute consult.', 'Together we scope the role and pick the pipeline you want vetted.', 'Your candidates work through a real scenario with AI. You get a report for each one: their work, their AI chat and a Thinking Score.'],
+        upBadge: 'FOUNDING MEMBER PRICE · UNTIL 31 DEC 2026',
+        upTitle: 'Don’t want to wait?',
+        upBody: 'Pick a time that suits you and we’ll walk you through a real candidate report. Founding members pay €75 per assessment instead of €150.',
+        upCta: 'Book a 20-minute call',
+        back: 'Back to the employer page', follow: 'Follow us',
+        imprint: 'Imprint', privacy: 'Privacy',
+        title: 'ChangePath · Email confirmed'
+      },
+      de: {
+        label: 'E-Mail bestätigt',
+        title1: 'Deine Anfrage ist da.',
+        title2: 'Lass uns sehen, wie deine Bewerbenden denken.',
+        body: 'Danke für die Bestätigung deiner E-Mail-Adresse. Deine Anfrage für ein kostenloses Erstgespräch ist bei uns. Unsere Gründerin meldet sich innerhalb von 24 Stunden, um einen Termin zu planen.',
+        nextLabel: 'So geht es weiter',
+        steps: ['Wir melden uns, um dein kostenloses 20-minütiges Erstgespräch zu planen.', 'Gemeinsam schneiden wir die Rolle zu und wählen die Pipeline, die wir prüfen sollen.', 'Deine Bewerbenden lösen ein echtes Szenario mit KI. Du bekommst für jede Person einen Report: ihre Arbeit, ihren KI-Chat und einen Thinking Score.'],
+        upBadge: 'GRÜNDUNGSMITGLIEDER-PREIS · BIS 31.12.2026',
+        upTitle: 'Du willst nicht warten?',
+        upBody: 'Such dir einen passenden Termin aus und wir zeigen dir einen echten Report. Gründungsmitglieder zahlen 75 € statt 150 € pro Assessment.',
+        upCta: '20-minütigen Call buchen',
+        back: 'Zurück zur Arbeitgeber-Seite', follow: 'Folge uns',
+        imprint: 'Impressum', privacy: 'Datenschutz',
+        title: 'ChangePath · E-Mail bestätigt'
+      }
     },
-    de: {
-      label: 'E-Mail bestätigt',
-      title1: 'Du bist offiziell auf der Liste.',
-      title2: 'Willkommen bei ChangePath.',
-      body: 'Danke für die Bestätigung deiner E-Mail-Adresse. Dein Platz auf der Warteliste ist gesichert – du gehörst zu den Ersten, die ChangePath kostenlos testen.',
-      nextLabel: 'So geht es weiter',
-      steps: ['Wir schreiben dir, sobald dein Early-Access-Platz frei ist.', 'Du erhältst eine echte Stellenanzeige und eine passende Praxisaufgabe.', 'Erstelle deine Arbeitsprobe mit KI und bewirb dich mit etwas, das Arbeitgeber wirklich bewerten können.'],
-      upBadge: 'ÜBERSPRING DIE WARTELISTE',
-      upTitle: 'Willst du früher rein?',
-      upBody: 'Vereinbare einen 15-minütigen Anruf und wir führen dich durch das Produkt. Wenn es dir gefällt, nehmen wir dich in die Gruppe der Gründungsmitglieder auf – ganz kostenlos!',
-      upCta: '15-Minuten-Call buchen und Zugang erhalten',
-      back: 'Zurück zur Startseite', follow: 'Folge uns',
-      imprint: 'Impressum', privacy: 'Datenschutz',
-      title: 'ChangePath · E-Mail bestätigt'
+    // Copy from the Claude Design handoff (Email Confirmed.dc.html).
+    talent: {
+      en: {
+        label: 'Email confirmed',
+        title1: 'You’re officially on the list.',
+        title2: 'Welcome to ChangePath.',
+        body: 'Thanks for confirming your email. Your spot on the waitlist is secured, and you’ll be among the first to test ChangePath for free.',
+        nextLabel: 'What happens next',
+        steps: ['We’ll email you as soon as your early-access spot opens.', 'You’ll get your first real job posting and a matching work-sample brief.', 'Build your proof with AI and apply with something employers can actually evaluate.'],
+        upBadge: 'SKIP THE LINE',
+        upTitle: 'Want in before everyone else?',
+        upBody: 'Book a 15-Minute call and we\'ll give you a walk through the product. If you like it, we\'ll add you to the founding members group - for free! ',
+        upCta: 'Book a 15-minute call and get access',
+        back: 'Back to the homepage', follow: 'Follow us',
+        imprint: 'Imprint', privacy: 'Privacy',
+        title: 'ChangePath · Email confirmed'
+      },
+      de: {
+        label: 'E-Mail bestätigt',
+        title1: 'Du bist offiziell auf der Liste.',
+        title2: 'Willkommen bei ChangePath.',
+        body: 'Danke für die Bestätigung deiner E-Mail-Adresse. Dein Platz auf der Warteliste ist gesichert – du gehörst zu den Ersten, die ChangePath kostenlos testen.',
+        nextLabel: 'So geht es weiter',
+        steps: ['Wir schreiben dir, sobald dein Early-Access-Platz frei ist.', 'Du erhältst eine echte Stellenanzeige und eine passende Praxisaufgabe.', 'Erstelle deine Arbeitsprobe mit KI und bewirb dich mit etwas, das Arbeitgeber wirklich bewerten können.'],
+        upBadge: 'ÜBERSPRING DIE WARTELISTE',
+        upTitle: 'Willst du früher rein?',
+        upBody: 'Vereinbare einen 15-minütigen Anruf und wir führen dich durch das Produkt. Wenn es dir gefällt, nehmen wir dich in die Gruppe der Gründungsmitglieder auf – ganz kostenlos!',
+        upCta: '15-Minuten-Call buchen und Zugang erhalten',
+        back: 'Zurück zur Startseite', follow: 'Folge uns',
+        imprint: 'Impressum', privacy: 'Datenschutz',
+        title: 'ChangePath · E-Mail bestätigt'
+      }
     }
   };
+  const params = new URLSearchParams(location.search);
+  const audience = params.get('for') === 'talent' ? 'talent' : 'employers';
+  const home = audience === 'talent' ? '/' : '/employers';
+  document.querySelectorAll('[data-talent-only]').forEach(n => { n.hidden = audience !== 'talent'; });
 
   const q = new URLSearchParams(location.search).get('lang');
   let lang = q === 'de' || q === 'en' ? q : 'en';
 
   function render() {
-    const t = COPY[lang];
+    const t = COPY[audience][lang];
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t[n.dataset.t] ?? ''; });
@@ -158,7 +197,7 @@ body{background:var(--ink)}
       return row;
     }));
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    document.querySelectorAll('[data-home]').forEach(a => { a.href = '/?lang=' + lang; });
+    document.querySelectorAll('[data-home]').forEach(a => { a.href = home + '?lang=' + lang; });
   }
 
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {

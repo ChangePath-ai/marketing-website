@@ -17,7 +17,7 @@ test/              API tests with Brevo mocked: `npm test`
 | Talent waitlist | `POST /v3/contacts/doubleOptinConfirmation`: Brevo sends the confirmation email; the contact is added only after the click | `BREVO_LIST_ID_TALENT` |
 | Employer pilot request | same, plus a notification email to `NOTIFY_EMAIL` | `BREVO_LIST_ID_EMPLOYERS` |
 
-After clicking the confirmation link, people land on `/email-confirmed` (EN or DE), which offers a 15-minute call via the Google Calendar booking link. The old `/confirmed` address redirects there.
+After clicking the confirmation link, people land on `/email-confirmed` (EN or DE). It shows the employer (B2B) version by default, with a 20-minute call booking link; talent sign-ups are sent to `/email-confirmed?for=talent` for the waitlist version. The old `/confirmed` address redirects there.
 
 Contact attributes written: `FIRSTNAME`/`LASTNAME` and `VORNAME`/`NACHNAME` (Brevo uses one pair depending on the account language), `SPRACHE` (EN/DE; existing field in our Brevo account), `AUDIENCE` (talent/employers), `FUNCTIONS` (talent, e.g. `Marketing, Other: HR`), `COMPANY` and `HIRING_ROLE` (employers).
 
@@ -50,7 +50,7 @@ Log in at https://app.brevo.com. Menu names below are as of Oct 2026; Brevo occa
 | `NOTIFY_EMAIL` | yes | `support@changepath.ai`: gets an email for each employer pilot request (comma-separate several) |
 | `BREVO_SENDER_NAME` | no | `ChangePath` |
 | `SITE_URL` | recommended | `https://get.changepath.ai` (used for the confirmation redirect and the origin check) |
-| `BREVO_DOI_REDIRECT_URL` | no | overrides the default `SITE_URL/email-confirmed?lang=…` |
+| `BREVO_DOI_REDIRECT_URL` | no | overrides the default `SITE_URL/email-confirmed`; `lang` (and `for=talent`) are added automatically |
 
 \* `BREVO_DOI_TEMPLATE_ID` can be set instead as a single template for both languages.
 
