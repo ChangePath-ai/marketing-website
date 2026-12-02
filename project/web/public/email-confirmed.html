@@ -74,7 +74,7 @@ body{background:var(--ink)}
         </div>
       </div>
 
-      <div class="ec-card">
+      <div class="ec-card" data-talent-only hidden>
         <div class="stack">
           <span class="pill pill-grad beta-pill"><i class="ph-bold ph-lightning"></i><span data-t="upBadge"></span></span>
           <div class="ec-title" data-t="upTitle"></div>
@@ -109,7 +109,7 @@ body{background:var(--ink)}
       en: {
         label: 'Email confirmed',
         title1: 'Your request is in.',
-        title2: 'Let’s see how your candidates think.',
+        title2: '',
         body: 'Thanks for confirming your email. We’ve got your request for a free consult. Our founder will reach out within 24 hours to set it up.',
         nextLabel: 'What happens next',
         steps: ['We get in touch to set up your free 20-minute consult.', 'Together we scope the role and pick the pipeline you want vetted.', 'Your candidates work through a real scenario with AI. You get a report for each one: their work, their AI chat and a Thinking Score.'],
@@ -124,7 +124,7 @@ body{background:var(--ink)}
       de: {
         label: 'E-Mail bestätigt',
         title1: 'Deine Anfrage ist da.',
-        title2: 'Lass uns sehen, wie deine Bewerbenden denken.',
+        title2: '',
         body: 'Danke für die Bestätigung deiner E-Mail-Adresse. Deine Anfrage für ein kostenloses Erstgespräch ist bei uns. Unsere Gründerin meldet sich innerhalb von 24 Stunden, um einen Termin zu planen.',
         nextLabel: 'So geht es weiter',
         steps: ['Wir melden uns, um dein kostenloses 20-minütiges Erstgespräch zu planen.', 'Gemeinsam schneiden wir die Rolle zu und wählen die Pipeline, die wir prüfen sollen.', 'Deine Bewerbenden lösen ein echtes Szenario mit KI. Du bekommst für jede Person einen Report: ihre Arbeit, ihren KI-Chat und einen Thinking Score.'],
@@ -184,6 +184,7 @@ body{background:var(--ink)}
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t[n.dataset.t] ?? ''; });
+    document.querySelector('[data-t="title2"]').hidden = !t.title2;
     document.querySelector('[data-steps]').replaceChildren(...t.steps.map((text, i) => {
       const row = document.createElement('div');
       row.className = 'ec-step';
